@@ -3,14 +3,7 @@ from tkinter import messagebox, ttk
 import mysql.connector
 import datetime
 
-def get_connection():
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="crm_db"
-    )
-    return connection
+from db_config import get_connection
 
 class NotificationsModule:
     def __init__(self, parent, user):

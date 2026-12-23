@@ -4,14 +4,7 @@ from tkinter import messagebox
 import tkinter.messagebox as mb
 import mysql.connector
 
-def get_connection():
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="crm_db"
-    )
-    return connection
+from db_config import get_connection
 
 class LoginWindow:
     def __init__(self, root):
@@ -69,7 +62,7 @@ class LoginWindow:
     def open_dashboard(self, user):
         try:
             self.root.withdraw()
-            from modules.dashboard import Dashboard
+            from dashboard import Dashboard
             new_root = ttk.Window(themename="flatly")
             Dashboard(new_root, user)
             new_root.mainloop()

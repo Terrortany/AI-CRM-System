@@ -2,14 +2,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 import mysql.connector
 
-def get_connection():
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="crm_db"
-    )
-    return connection
+from db_config import get_connection
 
 class CustomersModule:
     def __init__(self, parent):

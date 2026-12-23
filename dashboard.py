@@ -7,14 +7,7 @@ from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import datetime
 
-def get_connection():
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="crm_db"
-    )
-    return connection
+from db_config import get_connection
 
 class Dashboard:
     def __init__(self, root, user):
@@ -261,33 +254,33 @@ class Dashboard:
 
     def open_customers(self):
         self.clear_content()
-        from modules.customers import CustomersModule
+        from customers import CustomersModule
         CustomersModule(self.content)
 
     def open_sales(self):
         self.clear_content()
-        from modules.sales import SalesModule
+        from sales import SalesModule
         SalesModule(self.content)
 
     def open_interactions(self):
         self.clear_content()
-        from modules.interactions import InteractionsModule
+        from interactions import InteractionsModule
         InteractionsModule(self.content)
 
     def open_ai(self):
         self.clear_content()
-        from modules.ai_engine import AIInsightsModule
+        from ai_engine import AIInsightsModule
         AIInsightsModule(self.content)
 
     def open_notifications(self):
         self.clear_content()
-        from modules.notifications import NotificationsModule
+        from notifications import NotificationsModule
         NotificationsModule(self.content, self.user)
 
     def logout(self):
         if messagebox.askyesno("Logout", "Are you sure you want to logout?"):
             self.root.destroy()
             new_root = ttk.Window(themename="flatly")
-            from modules.login import LoginWindow
+            from login import LoginWindow
             LoginWindow(new_root)
             new_root.mainloop()

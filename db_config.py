@@ -1,10 +1,15 @@
+"""Shared MySQL connection settings for the CRM prototype."""
+
+import os
+
 import mysql.connector
 
+
 def get_connection():
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",  # Replace with your MySQL password
-        database="crm_db"
+    return mysql.connector.connect(
+        host=os.getenv("CRM_DB_HOST", "localhost"),
+        port=int(os.getenv("CRM_DB_PORT", "3306")),
+        user=os.environ["CRM_DB_USER"],
+        password=os.environ["CRM_DB_PASSWORD"],
+        database=os.getenv("CRM_DB_NAME", "crm_db"),
     )
-    return connection
